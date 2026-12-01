@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 TITAN Capital Forensics LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: CI & Manifest Verification
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Validate manifest.xml, appsscript.json, and taskpane.html
+        run: |
+          python3 -c '
+          import json, xml.etree.ElementTree as ET, pathlib
+          ET.parse("manifest.xml")
+          json.loads(pathlib.Path("appsscript.json").read_text(encoding="utf-8"))
+          html = pathlib.Path("taskpane.html").read_text(encoding="utf-8")
+          assert "<html" in html.lower() and "</html>" in html.lower()
+          print("MANIFEST_AND_ADDIN_VERIFIED_OK")
+          '
