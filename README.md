@@ -1,5 +1,7 @@
 # TITAN Sheets Excel Add-in
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18212/badge)](https://www.bestpractices.dev/en/projects/18212)
+
 Zero-dependency statutory applicability diagnostics for TITAN Capital Forensics LLC — directly inside Microsoft Excel.
 
 ## Overview
